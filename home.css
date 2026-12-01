@@ -32,10 +32,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--mint); outline
 .three h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 10px; }
 .three p { margin: 0; color: var(--soft); }
 
+/* The 28-second video. Nothing plays, and nothing is fetched, until the visitor presses play. */
+.calls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.get.quiet { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.36); }
+.get.quiet:hover { background: rgba(255,255,255,.08); }
+.film { padding: 96px 0 0; scroll-margin-top: 12px; }
+.film h2 { margin: 0 0 12px; }
+.film > p { color: var(--soft); max-width: 60ch; margin: 0 0 36px; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #0C1024; box-shadow: 0 0 0 1px var(--line), 0 24px 44px rgba(0,0,0,.5); }
+
 .pair { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding: 96px 0 0; }
 .pair.flip { grid-template-columns: 7fr 5fr; }
 .pair.flip .words { order: 2; }
-.pair h2, .week h2, .price h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.06; letter-spacing: -0.025em; }
+.pair h2, .week h2, .price h2, .film h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.06; letter-spacing: -0.025em; }
 .pair h2 { margin: 0 0 16px; }
 .pair p { color: var(--soft); margin: 0 0 14px; }
 .pair img { filter: drop-shadow(0 24px 44px rgba(0,0,0,.5)); }
@@ -85,7 +94,8 @@ footer a { color: var(--soft); }
   .window { margin-top: 44px; }
   .three, .pair, .pair.flip, .help, .ends { grid-template-columns: 1fr; gap: 28px; }
   .three { padding-top: 56px; }
-  .pair, .week, .price, .help { padding-top: 72px; }
+  .pair, .week, .price, .help, .film { padding-top: 72px; }
+  .film video { border-radius: 12px; }
   .pair.flip .words { order: 0; }
   .ends div, .ends div:nth-child(2), .ends div:last-child { text-align: left; }
   .bar { gap: 16px; }
