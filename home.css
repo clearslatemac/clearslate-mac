@@ -1,0 +1,95 @@
+/* Front page of the ClearSlate Cleaner website ("Night window", chosen by Jay 1 Dec 2026).
+   The app's own night colours, with the app window as the first thing you see.
+   System fonts only and no scripts: the page asks nothing of any other server. privacy.html keeps using style.css. */
+:root { color-scheme: dark; --ink: #F4F6FF; --soft: rgba(244,246,255,.74); --faint: rgba(244,246,255,.56); --blue: #0A84FF; --mint: #45E0B4; --line: rgba(255,255,255,.16); --deep: #0B0F22; }
+* { box-sizing: border-box; }
+html { background: var(--deep); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; color: var(--ink); font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+.top { background: linear-gradient(118deg, #0C1024 0%, #281A52 52%, #12364A 100%); padding-bottom: 96px; }
+.bar { display: flex; align-items: center; gap: 28px; padding: 26px 0; font-size: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; text-decoration: none; margin-right: auto; }
+.brand img { width: 36px; height: 36px; }
+.bar a.plain { color: var(--soft); text-decoration: none; }
+.bar a.plain:hover { color: var(--ink); }
+.get { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 15px 28px; font-size: 18px; }
+.get:hover { background: #2B95FF; }
+.get.small { padding: 9px 18px; font-size: 15px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+.get:focus-visible { border-radius: 999px; }
+
+.hero { text-align: center; padding: 64px 0 0; }
+.hero h1 { font-size: clamp(42px, 6.6vw, 84px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 0 auto 22px; max-width: 12ch; }
+.hero p.lead { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.45; color: var(--soft); max-width: 46ch; margin: 0 auto 34px; }
+.hero .free { display: block; margin-top: 14px; font-size: 15px; color: var(--faint); }
+.window { margin: 64px auto 0; max-width: 1000px; width: 100%; filter: drop-shadow(0 34px 60px rgba(0,0,0,.55)); }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; padding: 88px 0 24px; }
+.three h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 10px; }
+.three p { margin: 0; color: var(--soft); }
+
+.pair { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding: 96px 0 0; }
+.pair.flip { grid-template-columns: 7fr 5fr; }
+.pair.flip .words { order: 2; }
+.pair h2, .week h2, .price h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.06; letter-spacing: -0.025em; }
+.pair h2 { margin: 0 0 16px; }
+.pair p { color: var(--soft); margin: 0 0 14px; }
+.pair img { filter: drop-shadow(0 24px 44px rgba(0,0,0,.5)); }
+
+/* The 7 days, drawn as what they are: a wait with a beginning and an end */
+.week { padding: 112px 0 0; }
+.week h2 { margin: 0 0 12px; max-width: 18ch; }
+.week > p { color: var(--soft); max-width: 60ch; margin: 0 0 44px; }
+.track { position: relative; height: 12px; border-radius: 999px; background: var(--mint); margin-right: 9px; }
+.track::after { content: ""; position: absolute; right: -9px; top: -7px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); border: 5px solid var(--deep); }
+.days { display: flex; justify-content: space-between; margin-top: 14px; font-size: 15px; color: var(--faint); }
+.days span { width: 3.4em; text-align: center; }
+.days span:first-child { text-align: left; color: var(--ink); }
+.days span:last-child { text-align: right; color: var(--ink); }
+.ends { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 30px; }
+.ends h3 { font-size: 20px; margin: 0 0 6px; }
+.ends p { margin: 0; color: var(--soft); font-size: 17px; }
+.ends div:nth-child(2) { text-align: center; }
+.ends div:last-child { text-align: right; }
+
+.price { text-align: center; padding: 120px 0 0; }
+.price h2 { margin: 0 0 14px; }
+.price p { color: var(--soft); max-width: 54ch; margin: 0 auto 30px; }
+.price small { display: block; margin-top: 16px; color: var(--faint); font-size: 15px; }
+
+.help { padding: 120px 0 0; display: grid; grid-template-columns: 4fr 8fr; gap: 64px; scroll-margin-top: 12px; }
+.help h2 { font-size: 34px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 12px; }
+.help .mail { color: var(--soft); margin: 0; }
+.help .mail a, details a { color: var(--ink); }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--faint); font-weight: 400; }
+details[open] summary::after { content: "\2013"; }
+details p { margin: 0 0 20px; color: var(--soft); max-width: 62ch; }
+details strong { color: var(--ink); font-weight: 600; }
+
+footer { margin-top: 112px; border-top: 1px solid var(--line); padding: 28px 0 56px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; color: var(--faint); }
+footer span { margin-right: auto; }
+footer a { color: var(--soft); }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .top { padding-bottom: 56px; }
+  .hero { padding-top: 36px; }
+  .window { margin-top: 44px; }
+  .three, .pair, .pair.flip, .help, .ends { grid-template-columns: 1fr; gap: 28px; }
+  .three { padding-top: 56px; }
+  .pair, .week, .price, .help { padding-top: 72px; }
+  .pair.flip .words { order: 0; }
+  .ends div, .ends div:nth-child(2), .ends div:last-child { text-align: left; }
+  .bar { gap: 16px; }
+  .bar a.plain { display: none; }
+  .brand span { display: none; }
+  footer { margin-top: 72px; }
+}
